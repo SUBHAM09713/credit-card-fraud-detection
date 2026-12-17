@@ -1,7 +1,8 @@
 """Credit card transactions made by European cardholders over two days in September 2013
 (Worldline and the Machine Learning Group of ULB). 284,807 transactions, 492 frauds.
 V1-V28 are anonymised PCA components; Time is seconds since the first transaction.
-Downloaded from OpenML (dataset 1597)."""
+Downloaded from OpenML (dataset 42175, which keeps the Time column; the better-known copy,
+dataset 1597, marks Time as 'ignore', so it is dropped on download)."""
 
 from pathlib import Path
 
@@ -17,13 +18,14 @@ def load() -> pd.DataFrame:
     if not path.exists():
         from sklearn.datasets import fetch_openml
         DATA.mkdir(exist_ok=True)
-        df = fetch_openml(data_id=1597, as_frame=True, parser="auto").frame
+        df = fetch_openml(data_id=42175, as_frame=True, parser="auto").frame
         df.to_parquet(path)
     df = pd.read_parquet(path)
     df["Class"] = df["Class"].astype(str).str.strip("'\"").astype(int)
     for c in df.columns:
         if c != "Class":
             df[c] = pd.to_numeric(df[c])
+    assert len(df) == 284_807 and df["Class"].sum() == 492 and "Time" in df, "unexpected dataset version"
     return add_features(df)
 
 
