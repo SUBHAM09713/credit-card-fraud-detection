@@ -1,0 +1,18 @@
+{
+  "gbm_minus_logreg_balanced_val": {
+    "mean_diff": -0.0274,
+    "ci95": [
+      -0.0688,
+      0.0103
+    ],
+    "share_of_resamples_a_wins": 0.072
+  },
+  "gbm_minus_logreg_balanced_test": {
+    "mean_diff": 0.0449,
+    "ci95": [
+      -0.0093,
+      0.119
+    ],
+    "share_of_resamples_a_wins": 0.912
+  }
+}
