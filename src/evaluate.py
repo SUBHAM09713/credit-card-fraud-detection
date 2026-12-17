@@ -68,8 +68,8 @@ def main(df=None):
     r = ROOT / "results"; r.mkdir(exist_ok=True)
     (r / "metrics.json").write_text(json.dumps(out, indent=2))
     np.savez_compressed(r / "scores.npz", y_val=yva, y_test=yte, amount_val=amt_va, amount_test=amt_te,
-                        **{f"{k}_val": v[0].astype(np.float32) for k, v in scores.items()},
-                        **{f"{k}_test": v[1].astype(np.float32) for k, v in scores.items()})
+                        **{f"{k}_val": v[0].astype(np.float64) for k, v in scores.items()},
+                        **{f"{k}_test": v[1].astype(np.float64) for k, v in scores.items()})
     from src.plots import make_all
     make_all(ROOT)
     print(json.dumps(out, indent=2), flush=True)
