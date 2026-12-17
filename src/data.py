@@ -21,7 +21,7 @@ def load() -> pd.DataFrame:
         df = fetch_openml(data_id=42175, as_frame=True, parser="auto").frame
         df.to_parquet(path)
     df = pd.read_parquet(path)
-    df["Class"] = df["Class"].astype(str).str.strip("'\"").astype(int)
+    df["Class"] = pd.to_numeric(df["Class"].astype(str).str.strip("'\"")).astype(int)   # "1", "1.0" or "'1'"
     for c in df.columns:
         if c != "Class":
             df[c] = pd.to_numeric(df[c])
